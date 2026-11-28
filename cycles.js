@@ -24,8 +24,30 @@ const CYCLES = [
       ],
     ],
   },
+  {
+    cycle: 2, program: "dup", start: "2026-11-02", max: { squat: 152.5, bench: 105, deadlift: 185 },
+    // 終了時に DUP の template をそのまま固定した。
+    template: [
+      [
+        [{ p: 80, r: 4, s: 5 }, { p: 70, r: 8, s: 3 }, { p: 60, r: 10, s: 3 }],
+        [{ p: 60, r: 10, s: 3 }, { p: 80, r: 4, s: 5 }, { p: 70, r: 8, s: 3 }],
+      ],
+      [
+        [{ p: 70, r: 8, s: 3 }, { p: 65, r: 9, s: 3 }, { p: 80, r: 4, s: 5 }],
+        [{ p: 65, r: 9, s: 3 }, { p: 85, r: 3, s: 6 }, { p: 70, r: 8, s: 3 }],
+      ],
+      [
+        [{ p: 85, r: 3, s: 6 }, { p: 65, r: 9, s: 3 }, { p: 60, r: 10, s: 3 }],
+        [{ p: 60, r: 10, s: 3 }, { p: 80, r: 4, s: 5 }, { p: 85, r: 3, s: 6 }],
+      ],
+      [
+        [{ p: 80, r: 4, s: 5 }, { p: 60, r: 10, s: 3 }, { p: 65, r: 9, s: 3 }],
+        [{ p: 65, r: 9, s: 3 }, { p: 85, r: 3, s: 6 }, { p: 80, r: 4, s: 5 }],
+      ],
+    ],
+  },
   // 実施中・次回のサイクルは方式の template をそのまま使う(template は書かない)。
-  { cycle: 2, program: "dup", start: "2026-11-02", max: { squat: 152.5, bench: 105, deadlift: 185 } },
+  { cycle: 3, program: "dup", start: "2026-11-30", max: { squat: 155, bench: 107.5, deadlift: 190 } },
 ];
 // 次のサイクルの max は、今回の max にこの増加量(kg)を足して plan.js が組み立てる。
 const CYCLE_INCREASE = { squat: 2.5, bench: 2.5, deadlift: 5 };
