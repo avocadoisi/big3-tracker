@@ -31,6 +31,12 @@
           <label>生成数(周期内セッション数 1〜32) <input type="number" id="sessions" min="1" max="32" step="1" value="8" /></label>
           <label>seed <input type="number" id="seed" min="0" step="1" /></label>
           <label><input type="checkbox" id="seed-fixed" /> seed固定</label>
+          <fieldset>
+            <legend>計算方法</legend>
+            <label><input type="radio" name="mode" value="generate" checked /> 最適化して生成</label>
+            <label><input type="radio" name="mode" value="template" /> 自分のtemplate(maxだけ変更)</label>
+          </fieldset>
+          <p class="note" id="mode-note"></p>
           <button type="submit" id="generate">生成</button>
         </form>
         <p class="note" id="sim-message"></p>
@@ -49,11 +55,14 @@
           <li>強度が高いほど総負荷が少ない(単調)。丸め後(2.5kg単位)も同様。</li>
           <li>強度が下がるほど rep は非減少、set は非増加。</li>
           <li>配置はseed付きの乱数で探索する。「生成」を押すたびに新しいseedで計算し直す(seed固定で同じ結果を再現)。</li>
+          <li>「自分のtemplate」を選ぶと、今回のサイクルのtemplate(week / day と rep x set)をそのまま使い、maxだけ変えて重量を出し直す(生成数とseedは使わない)。</li>
           <li>全ては満たせない場合、満たすチェック数を最大化し、同点なら基準DUP表に近い方を採用する。</li>
         </ul>
       </section>
     </main>
     <script src="common.js"></script>
+    <script src="cycles.js"></script>
+    <script src="programs/dup.js"></script>
     <script src="optimizer.js"></script>
     <script src="simulator.js"></script>
   </body>

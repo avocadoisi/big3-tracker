@@ -78,6 +78,16 @@ function placeCells(scheme, k, n, rng) {
   return bestGrid;
 }
 
+// 自分のtemplate(配置と rep x set)を固定したまま、max だけ変えて重量を出し直す。
+// sessions は選んだ種目の列だけで、行の並びは template の week / day のまま。
+function templatePlan(template, lifts, max, names = SHORT) {
+  const idx = lifts.map((l) => LIFTS.indexOf(l));
+  const sessions = template.flat().map((day) => idx.map((i) => day[i]));
+  const scheme = [...new Map(template.flat(2).map((c) => [c.p, c])).values()].sort((a, b) => b.p - a.p);
+  const labels = template.flatMap((days, w) => days.map((_, d) => `week${w + 1} day${d + 1}`));
+  return { sessions, scheme, labels, checks: checkScheme(scheme, lifts, max, names) };
+}
+
 function generatePlan(lifts, max, sessions, names = SHORT, seed = 1) {
   const rng = makeRng(seed);
   const { sch, checks } = bestScheme(lifts, max, names, rng), byP = Object.fromEntries(sch.map((c) => [c.p, c]));

@@ -17,6 +17,15 @@
 
 `plan.html` は「今回・次回の計画」「終了したサイクル」「時代の履歴」を持つ。組み方の解説は方式ページに置き、plan からリンクする。
 
+## シミュレータ
+
+`simulator.html` は max を入れて計画を試す。計算方法は2つ。
+
+- **最適化して生成**: `optimizer.js` が seed 付きで template(強度ごとの rep x set)と配置を探す。生成数を変えると配置の日数が変わる。
+- **自分のtemplate(maxだけ変更)**: 今回のサイクルの template(`cycles.js` の末尾。固定が無ければ `PROGRAMS[program].template`)をそのまま使い、入力した max で kg を出し直す。`optimizer.js` の `templatePlan` が持ち、配置と rep x set は変えない。生成数と seed は使わない。
+
+どちらも丸め後(2.5kg)の種目ごとのチェックを `checkScheme` で出す。ロジックは `optimizer.test.mjs` で検証する。
+
 ## テーマ(dark / light)
 
 色は `style.css` の `:root`(dark)と `:root[data-theme="light"]` の CSS 変数だけで決める。`theme.js` が `html` の `data-theme` を切り替え、選択を `localStorage` の `big3-theme` に保存する。未選択のときは OS の `prefers-color-scheme` に従い、OS 側の変更にも追従する。
