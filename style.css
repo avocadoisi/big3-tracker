@@ -33,4 +33,5 @@ a { color:var(--avocado); text-underline-offset:3px; }a:hover { color:var(--avoc
 .export-controls button:hover { color:var(--avocado); border-color:var(--avocado); }
 .export-controls button:disabled { color:var(--dim); border-color:var(--line); cursor:default; }
 #export-status { min-height:1.8em; margin:6px 0 10px; }
+.save-row { margin:14px 0 0; }.image-save { background:transparent; color:var(--muted); border:1px solid var(--line); padding:7px 14px; font:11px var(--data-font); letter-spacing:.08em; cursor:pointer; }.image-save:hover { color:var(--avocado); border-color:var(--avocado); }
 .archive { border:1px solid var(--line); margin-top:10px; }.archive summary { cursor:pointer; padding:12px 14px; color:var(--muted); font:12px var(--data-font); letter-spacing:.04em; }.archive summary:hover { color:var(--ink); }.archive[open] summary { color:var(--ink); border-bottom:1px solid var(--line); }.archive .table-wrap { margin:14px; }

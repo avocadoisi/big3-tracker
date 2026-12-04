@@ -32,6 +32,10 @@ function run(newSeed) {
 }
 function renderResult(plan, lifts, max) {
   const name = (l) => $(`name-${l}`).value.trim() || SHORT[l];
+  const save = $("save-image");
+  const passed = plan.checks.filter(([, ok]) => ok).length;
+  save.dataset.title = `DUPシミュレータ / ${lifts.map((l) => `${name(l)} ${max[l]}kg`).join(" · ")} / チェック OK ${passed}/${plan.checks.length}`;
+  save.dataset.file = "dup-simulator.png";
   $("sim-table").innerHTML = `<tr><th>${plan.labels ? "week / day" : "session"}</th>${lifts.map((l) => `<th>${name(l)}</th>`).join("")}</tr>` +
     plan.sessions.map((cells, s) => `<tr><th>${plan.labels ? plan.labels[s] : `day${s + 1}`}</th>${cells.map((c, i) => `<td>${kgOf(c, max[lifts[i]])}kg x ${c.r}r x ${c.s}s <small>(${c.p}%)</small></td>`).join("")}</tr>`).join("");
   $("sim-checks").innerHTML = li(plan.checks);
@@ -46,6 +50,7 @@ function syncMode() {
 }
 loadMax().then((m) => Object.assign(DEFAULT_MAX, m)).catch(() => {}).then(() => {
   LIFTS.forEach((l) => { $(`max-${l}`).value = DEFAULT_MAX[l]; });
+  PlanImage.install();
   syncMode();
   run(false);
 });
