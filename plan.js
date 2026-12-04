@@ -51,11 +51,26 @@ $("plan-table").innerHTML = planTable(currentCycle);
 $("next-base-info").innerHTML = `${cycleInfo(nextCycle)}<br>今回のmaxからの増加: ${LIFTS.map((l) => `${SHORT[l]}+${CYCLE_INCREASE[l]}kg`).join(" / ")}<br>セルは「kg x rep x set」`;
 $("next-plan-table").innerHTML = planTable(nextCycle);
 
+// 計画表をPNGで保存するボタン。画像の見出しとファイル名はサイクルから決める
+function saveMeta(button, c) {
+  button.dataset.saveImage = `#${button.dataset.table}`;
+  button.dataset.title = `トレーニング計画 cycle${c.cycle} (${slash(c.start)}〜) / max ${maxLabel(c)}`;
+  button.dataset.file = `plan-cycle${c.cycle}.png`;
+}
+saveMeta($("save-current"), currentCycle);
+saveMeta($("save-next"), nextCycle);
+PlanImage.install();
+
 // 終了したサイクルは折りたたんで残す(新しい順)
-$("archive").innerHTML = pastCycles.slice().reverse().map((c) => {
+const archived = pastCycles.slice().reverse();
+$("archive").innerHTML = archived.map((c) => {
   const table = planTable(c);
-  return `<details class="archive"><summary>cycle${c.cycle} ${slash(c.start)}〜 / max ${maxLabel(c)}</summary><p class="note">${cycleInfo(c)}</p>${table ? `<div class="table-wrap"><table class="big">${table}</table></div>` : `<p class="note">このサイクルの計画表は方式ページを参照。</p>`}</details>`;
+  return `<details class="archive"><summary>cycle${c.cycle} ${slash(c.start)}〜 / max ${maxLabel(c)}</summary><p class="note">${cycleInfo(c)}</p>${table ? `<div class="table-wrap"><table id="archive-table-${c.cycle}" class="big">${table}</table></div><p class="save-row"><button type="button" class="image-save" data-table="archive-table-${c.cycle}">画像で保存</button></p>` : `<p class="note">このサイクルの計画表は方式ページを参照。</p>`}</details>`;
 }).join("") || `<p class="note">終了したサイクルはまだありません。</p>`;
+archived.forEach((c) => {
+  const button = document.querySelector(`[data-table="archive-table-${c.cycle}"]`);
+  if (button) saveMeta(button, c);
+});
 $("archive-info").textContent = pastCycles.length ? "終了したサイクル(クリックで開く)。maxと計画は当時のまま。" : "";
 
 // --- クリップボードへエクスポート ---

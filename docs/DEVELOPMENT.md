@@ -8,6 +8,7 @@
 | `plan.html` / `plan.js` | 今回・次回の計画(kgの表)、終了したサイクル(折りたたみ)、時代ごとの歩み |
 | `cycles.js` | サイクル履歴(番号、開始日、max、終了したサイクルの template)。最後が今回、それより前がアーカイブ |
 | `export.js` | 計画のセルを open-workout-memo のインポート形式へ変換する(DOM 非依存) |
+| `image.js` | 表をPNGにする(配置の計算はDOM非依存、描画と保存が端) |
 | `simulator.html` / `simulator.js` / `optimizer.js` | DUPシミュレータ(UIと、DOM非依存の最適化ロジック) |
 | `programs/<id>.html` | 方式ごとの解説(template、設計ルール、ルールの検証) |
 | `common.js` | 共通ヘルパと `PROGRAMS` レジストリ |
@@ -25,6 +26,15 @@
 - **自分のtemplate(maxだけ変更)**: 今回のサイクルの template(`cycles.js` の末尾。固定が無ければ `PROGRAMS[program].template`)をそのまま使い、入力した max で kg を出し直す。`optimizer.js` の `templatePlan` が持ち、配置と rep x set は変えない。生成数と seed は使わない。
 
 どちらも丸め後(2.5kg)の種目ごとのチェックを `checkScheme` で出す。ロジックは `optimizer.test.mjs` で検証する。
+
+## 画像で保存
+
+計画表とシミュレータの結果表は、`image.js` がPNGにする。HTMLを canvas に描き直すので、外部のライブラリは使わない。
+
+- `tableData(table)` が画面の表を格子にする。1行目を見出しとして扱い、`<br>` は改行、`<small>` は2行目以降の小さい行にする。`rowspan`(週のセルなど)は保つ。
+- `layout(table, measure)` がセルの位置と大きさを決める。DOMに触れないので `image.test.mjs` で検証する。
+- `render(table)` が canvas を作り、`draw` が描く。色は `style.css` の CSS 変数から取るので、dark / light の見た目に追従する。解像度は2倍で描く。
+- ボタンは `<button data-save-image="#table-id" data-title="画像の見出し" data-file="名前.png">` を置き、ページで `PlanImage.install()` を1回呼ぶ。クリックを1か所で受けるので、折りたたみの中に後から足した表にも効く。
 
 ## テーマ(dark / light)
 
