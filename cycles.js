@@ -47,7 +47,8 @@ const CYCLES = [
     ],
   },
   // 実施中・次回のサイクルは方式の template をそのまま使う(template は書かない)。
-  { cycle: 3, program: "dup", start: "2026-11-30", max: { squat: 155, bench: 107.5, deadlift: 190 } },
+  // nextStart は次回の開始日(省略すると開始日 + 4週)。12/28 の週は休みなので次回は 1/4 から。
+  { cycle: 3, program: "dup", start: "2026-11-30", max: { squat: 155, bench: 107.5, deadlift: 190 }, nextStart: "2027-01-04" },
 ];
 // 次のサイクルの max は、今回の max にこの増加量(kg)を足して plan.js が組み立てる。
 const CYCLE_INCREASE = { squat: 2.5, bench: 2.5, deadlift: 5 };
