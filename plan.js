@@ -3,12 +3,13 @@ const CURRENT = "dup";
 const CYCLE_WEEKS = 4;
 
 // cycles.js の最後が今回のサイクル。その max に CYCLE_INCREASE を足したものが次回。
+// 開始日は今回の開始日 + 4週。休みの週をはさむときは cycles.js の nextStart で決める。
 const currentCycle = CYCLES.at(-1);
 const pastCycles = CYCLES.slice(0, -1);
 const nextCycle = {
   cycle: currentCycle.cycle + 1,
   program: currentCycle.program,
-  start: shiftDays(currentCycle.start, CYCLE_WEEKS * 7),
+  start: currentCycle.nextStart || shiftDays(currentCycle.start, CYCLE_WEEKS * 7),
   max: Object.fromEntries(LIFTS.map((l) => [l, currentCycle.max[l] + CYCLE_INCREASE[l]])),
 };
 
@@ -18,6 +19,15 @@ function shiftDays(date, days) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 const slash = (date) => date.replaceAll("-", "/");
+// 今回の終了後、次回の開始まであく週(休み)。nextStart が無い(または前詰め)なら休みなし。
+function restSpan(c) {
+  if (!c.nextStart) return null;
+  const from = shiftDays(c.start, CYCLE_WEEKS * 7);
+  const to = shiftDays(c.nextStart, -1);
+  if (to < from) return null;
+  const days = Math.round((new Date(`${to}T12:00:00`) - new Date(`${from}T12:00:00`)) / 864e5) + 1;
+  return { from, to, weeks: days / 7 };
+}
 function weekLabel(w, start) {
   const d = new Date(`${start}T12:00:00`);
   d.setDate(d.getDate() + w * 7);
@@ -48,7 +58,9 @@ $("program-info").innerHTML = `現在の方式: <a href="${program.page}">${prog
 $("base-info").innerHTML = `${cycleInfo(currentCycle)}<br>セルは「kg x rep x set」`;
 $("plan-table").innerHTML = planTable(currentCycle);
 
-$("next-base-info").innerHTML = `${cycleInfo(nextCycle)}<br>今回のmaxからの増加: ${LIFTS.map((l) => `${SHORT[l]}+${CYCLE_INCREASE[l]}kg`).join(" / ")}<br>セルは「kg x rep x set」`;
+const rest = restSpan(currentCycle);
+const restInfo = rest ? `<br>休み: ${slash(rest.from)}〜${slash(rest.to)}(${rest.weeks}週)` : "";
+$("next-base-info").innerHTML = `${cycleInfo(nextCycle)}${restInfo}<br>今回のmaxからの増加: ${LIFTS.map((l) => `${SHORT[l]}+${CYCLE_INCREASE[l]}kg`).join(" / ")}<br>セルは「kg x rep x set」`;
 $("next-plan-table").innerHTML = planTable(nextCycle);
 
 // 計画表をPNGで保存するボタン。画像の見出しとファイル名はサイクルから決める
